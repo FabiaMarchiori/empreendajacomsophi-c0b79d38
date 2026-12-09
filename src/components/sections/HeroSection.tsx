@@ -16,13 +16,21 @@ const HeroSection = () => (
         </p>
       </div>
 
-      <img
-        className="sales-hero__image"
-        src="/images/hero-plataforma.webp"
-        alt="Home da plataforma no smartphone, Categorias no notebook e Papelaria Fofa no tablet"
-        width={1672}
-        height={941}
-      />
+      <picture className="sales-hero__art">
+        <source
+          media="(min-width: 900px)"
+          srcSet="/images/hero-plataforma-desktop.png"
+          width={1920}
+          height={819}
+        />
+        <img
+          className="sales-hero__image"
+          src="/images/hero-plataforma-mobile.webp"
+          alt="Home da plataforma no smartphone, Categorias no notebook e Papelaria Fofa no tablet"
+          width={1672}
+          height={941}
+        />
+      </picture>
 
       <div className="sales-hero__actions">
         <a className="sales-hero__cta sales-press" href="#planos">
