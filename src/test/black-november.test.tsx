@@ -38,7 +38,7 @@ describe("Black November commercial rules", () => {
   });
   it("takes the Hero CTA to the plans", () => {
     render(<HeroSection />);
-    expect(screen.getByRole("link", { name: "QUERO ACESSAR OS FORNECEDORES" })).toHaveAttribute("href", "#planos");
+    expect(screen.getByRole("link", { name: "QUERO TER ACESSO AOS FORNECEDORES" })).toHaveAttribute("href", "#planos");
   });
   it("uses the official checkout in the standalone campaign offer", () => {
     render(<BlackNovemberOffer />);

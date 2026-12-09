@@ -9,11 +9,12 @@ import FAQSection from "@/components/sections/FAQSection";
 import FinalCTASection from "@/components/sections/FinalCTASection";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import "@/components/sales-intro.css";
 
 const Index = () => (
   <div className="min-h-screen bg-background">
+    <Navbar />
     <main className="overflow-x-hidden">
-      <Navbar />
       <HeroSection />
       <ModulesSection />
       <PainSection />
