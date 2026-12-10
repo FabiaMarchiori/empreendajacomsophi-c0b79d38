@@ -18,17 +18,17 @@ const HeroSection = () => (
 
       <picture className="sales-hero__art">
         <source
-          media="(min-width: 900px)"
-          srcSet="/images/hero-plataforma-oficial.webp"
+          media="(min-width: 768px)"
+          srcSet="/images/hero-oficial-desktop.webp"
           width={1920}
           height={819}
         />
         <img
           className="sales-hero__image"
-          src="/images/hero-plataforma-oficial.webp"
+          src="/images/hero-oficial-mobile.webp"
           alt="Home da plataforma no smartphone, Categorias no notebook e Papelaria Fofa no tablet"
-          width={1920}
-          height={819}
+          width={941}
+          height={1672}
         />
       </picture>
 
