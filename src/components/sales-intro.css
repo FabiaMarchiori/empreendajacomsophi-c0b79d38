@@ -207,20 +207,20 @@
 .sales-hero__proof {
   width: min(100%, 28rem);
   margin-top: 0.4rem;
-  padding: 0.3rem 0.25rem;
-  border: 1px solid rgb(242 217 196 / 24%);
+  padding: 0.45rem 0.25rem;
+  border: 1px solid rgb(242 217 196 / 53%);
   border-radius: 0.7rem;
-  color: var(--brand-pearl);
-  background: var(--brand-satin);
+  color: var(--brand-ivory);
+  background: linear-gradient(145deg, rgb(38 56 78 / 35%), transparent 66%), #0b1622;
   text-align: center;
 }
 
 .sales-hero__benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  font-size: clamp(0.65rem, 0.95vw, 0.77rem);
-  line-height: 1.13;
+  align-items: center;
+  font-size: clamp(0.7rem, 0.95vw, 0.8rem);
+  line-height: 1.2;
 }
 
 .sales-hero__benefits li {
@@ -233,19 +233,13 @@
 
 .sales-hero__benefits strong {
   display: block;
-  margin-bottom: 0.12rem;
+  margin-bottom: 0.18rem;
   color: var(--brand-champagne);
-  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.12rem, 2.05vw, 1.65rem);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.sales-hero__proof > p {
-  margin-top: 0.33rem;
-  font-size: clamp(0.675rem, 0.85vw, 0.76rem);
-  font-weight: 650;
-  line-height: 1.18;
+  white-space: nowrap;
 }
 
 @media (max-width: 375px) and (max-height: 680px) {

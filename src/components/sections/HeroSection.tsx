@@ -2,9 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { supplierCatalog } from "@/lib/supplier-catalog";
 
 const benefits = [
-  { number: supplierCatalog.suppliers, label: "fornecedores no catálogo" },
-  { number: supplierCatalog.niches, label: "nichos de produtos" },
-  { number: 7, label: "dias de garantia" },
+  { number: supplierCatalog.suppliers, label: "Fornecedores" },
+  { number: supplierCatalog.niches, label: "Nichos" },
+  { number: "7 dias", label: "De garantia" },
 ];
 
 const HeroSection = () => (
@@ -48,7 +48,6 @@ const HeroSection = () => (
               <li key={label}><strong>{number}</strong> {label}</li>
             ))}
           </ul>
-          <p>Fornecedores validados pela nossa equipe.</p>
         </div>
       </div>
     </div>
