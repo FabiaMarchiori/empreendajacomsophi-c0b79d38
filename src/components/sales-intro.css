@@ -169,6 +169,14 @@
   height: auto;
 }
 
+@media (width < 900px) {
+  .sales-hero__image {
+    min-height: min(66.667vw, 19.5rem);
+    object-fit: cover;
+    object-position: right center;
+  }
+}
+
 .sales-hero__actions {
   grid-area: actions;
 }
