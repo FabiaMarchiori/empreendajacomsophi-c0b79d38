@@ -1,6 +1,11 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { supplierCatalog } from "@/lib/supplier-catalog";
 
-const benefits = ["Diversos nichos", "Acesso online", "7 dias de garantia"];
+const benefits = [
+  { number: supplierCatalog.suppliers, label: "fornecedores no catálogo" },
+  { number: supplierCatalog.niches, label: "nichos de produtos" },
+  { number: 7, label: "dias de garantia" },
+];
 
 const HeroSection = () => (
   <section id="inicio" className="sales-hero" aria-labelledby="sales-hero-title">
@@ -37,14 +42,14 @@ const HeroSection = () => (
           QUERO TER ACESSO AOS FORNECEDORES
           <ArrowRight size={20} aria-hidden="true" />
         </a>
-        <ul className="sales-hero__benefits">
-          {benefits.map((benefit) => (
-            <li key={benefit}>
-              <Check size={15} aria-hidden="true" />
-              {benefit}
-            </li>
-          ))}
-        </ul>
+        <div className="sales-hero__proof">
+          <ul className="sales-hero__benefits">
+            {benefits.map(({ number, label }) => (
+              <li key={label}><strong>{number}</strong> {label}</li>
+            ))}
+          </ul>
+          <p>Fornecedores validados pela nossa equipe.</p>
+        </div>
       </div>
     </div>
   </section>
