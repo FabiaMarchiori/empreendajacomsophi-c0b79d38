@@ -1,3 +1,4 @@
+import { supplierCatalog } from "@/lib/supplier-catalog";
 import { motion, MotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import {
@@ -55,7 +56,7 @@ const panelNiches = [
 
 const CentralInstrument = ({ scrollProgress, reduced }: { scrollProgress: MotionValue<number>; reduced: boolean }) => {
   const [suppliers, setSuppliers] = useState(reduced ? 320 : 0);
-  const [niches, setNiches] = useState(reduced ? 14 : 0);
+  const [niches, setNiches] = useState(reduced ? supplierCatalog.niches : 0);
   const panelY = useTransform(scrollProgress, [0, 0.45, 1], reduced ? [0, 0, 0] : [18, 0, -10]);
   const panelGlow = useTransform(scrollProgress, [0.08, 0.48, 0.9], reduced ? [0.08, 0.08, 0.08] : [0.025, 0.13, 0.06]);
 
@@ -63,7 +64,7 @@ const CentralInstrument = ({ scrollProgress, reduced }: { scrollProgress: Motion
     if (reduced) return;
     const progress = Math.min(1, Math.max(0, (value - 0.08) / 0.16));
     setSuppliers(Math.round(320 * progress));
-    setNiches(Math.round(14 * progress));
+    setNiches(Math.round(supplierCatalog.niches * progress));
   });
 
   return (

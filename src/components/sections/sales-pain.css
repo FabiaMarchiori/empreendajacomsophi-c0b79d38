@@ -1,0 +1,149 @@
+.sales-pain {
+  --pain-navy: #081421;
+  --pain-satin: #26384e;
+  --pain-raspberry: #ed527f;
+  --pain-berry: #8c3057;
+  --pain-copper: #d4a57e;
+  --pain-ivory: #faf7f3;
+  --pain-champagne: #f2d9c4;
+  --pain-pearl: #f7e4ea;
+  padding-block: clamp(2.5rem, 5.75vw, 5rem);
+  color: var(--pain-ivory);
+  background: var(--pain-navy);
+  font-family: "DM Sans", sans-serif;
+}
+
+.sales-pain__container {
+  width: min(100%, 70rem);
+  margin-inline: auto;
+  padding-inline: clamp(0.875rem, 4vw, 2.5rem);
+}
+
+.sales-pain__intro,
+.sales-pain__closing {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sales-pain__eyebrow {
+  color: var(--pain-champagne);
+  font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.sales-pain h2 {
+  max-width: 24ch;
+  margin: 0.55rem auto 0;
+  font-size: clamp(1.8rem, 4.1vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.sales-pain__highlight {
+  color: var(--pain-copper);
+}
+
+@supports (background-clip: text) {
+  .sales-pain__highlight {
+    color: transparent;
+    background: linear-gradient(105deg, var(--pain-raspberry), var(--pain-copper));
+    background-clip: text;
+  }
+}
+
+.sales-pain__intro > p:last-child {
+  max-width: 57ch;
+  margin: 0.75rem auto 0;
+  color: var(--pain-pearl);
+  font-size: clamp(0.94rem, 1.65vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.sales-pain__cards {
+  display: grid;
+  gap: clamp(0.65rem, 1.4vw, 1rem);
+  margin-top: clamp(1.15rem, 2.5vw, 1.7rem);
+}
+
+.sales-pain__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.7rem, 1.5vw, 1rem);
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid color-mix(in srgb, var(--pain-copper) 40%, transparent);
+  border-radius: 0.9rem;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--pain-satin) 91%, var(--pain-champagne)),
+    var(--pain-satin) 48%,
+    color-mix(in srgb, var(--pain-satin) 76%, var(--pain-navy))
+  );
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--pain-champagne) 14%, transparent),
+    0 7px 18px rgb(0 0 0 / 16%);
+}
+
+.sales-pain__card[data-surface="berry"] {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--pain-berry) 86%, var(--pain-raspberry)),
+    var(--pain-berry) 44%,
+    color-mix(in srgb, var(--pain-berry) 71%, var(--pain-navy))
+  );
+}
+
+.sales-pain__card[data-surface="champagne"] {
+  color: var(--pain-navy);
+  background: linear-gradient(135deg, var(--pain-champagne), var(--pain-copper));
+}
+
+.sales-pain__icon {
+  display: block;
+  width: clamp(2.5rem, 4.65vw, 3.25rem);
+  height: auto;
+  object-fit: contain;
+}
+
+.sales-pain__card h3 {
+  font-size: clamp(1.04rem, 1.8vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.sales-pain__card p {
+  margin-top: 0.35rem;
+  color: var(--pain-pearl);
+  font-size: clamp(0.875rem, 1.45vw, 1rem);
+  line-height: 1.48;
+}
+
+.sales-pain__card[data-surface="champagne"] p {
+  color: var(--pain-satin);
+}
+
+.sales-pain__closing {
+  max-width: 55ch;
+  margin-top: clamp(1.2rem, 2.7vw, 2rem);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .sales-pain__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .sales-pain__highlight {
+    color: Highlight;
+    background: none;
+  }
+}

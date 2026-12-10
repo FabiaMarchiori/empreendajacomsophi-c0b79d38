@@ -4,58 +4,65 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { supplierCatalog } from "@/lib/supplier-catalog";
+import "./sales-reassurance.css";
 
 const WHATSAPP_LINK = "https://wa.me/5511983348749?text=Pagina%20de%20vendas";
 
 const faqs = [
-  { q: "O que está incluso no plano mensal?", a: "O plano mensal dá acesso à Central de Fornecedores com mais de 320 opções, categorias organizadas, Precificação, Soph — sua sócia digital, além de guias e ferramentas para ajudar na organização e nas decisões do seu negócio." },
-  { q: "O que está incluso no plano anual?", a: "O plano anual inclui todos os recursos do plano mensal e também o Soph Gestão, além de oferecer melhor custo para quem deseja permanecer na plataforma por mais tempo." },
-  { q: "O Soph Gestão está incluso em qual plano?", a: "O Soph Gestão está incluído no Plano Anual. No Plano Mensal, esse recurso não faz parte da assinatura." },
-  { q: "O acesso é imediato?", a: "Sim. Após a confirmação do pagamento, você recebe acesso aos recursos incluídos no plano contratado." },
-  { q: "Vou ter acesso aos fornecedores da plataforma?", a: "Sim. Os dois planos incluem acesso à Central de Fornecedores, com mais de 320 opções organizadas por diferentes categorias para facilitar sua pesquisa e comparação." },
-  { q: "Os fornecedores são atualizados?", a: "Sim. Novos fornecedores são adicionados periodicamente, e os fornecedores já cadastrados também passam por revisões para manter as informações da Central atualizadas." },
-  { q: "A Soph está incluída?", a: "Sim. A Soph está disponível nos dois planos para orientar você dentro da plataforma e ajudar com dúvidas e próximos passos relacionados ao seu negócio." },
-  { q: "A plataforma também ajuda com MEI, marca e marketplaces?", a: "Sim. O EmpreendaJá reúne guias e orientações práticas sobre temas importantes para quem está começando ou estruturando um negócio, incluindo MEI, marca, identidade e vendas em marketplaces." },
-  { q: "Tenho garantia?", a: "Sim. Você tem 7 dias para conhecer a plataforma. Se decidir não continuar dentro desse prazo, poderá solicitar o cancelamento conforme as condições da garantia." },
-  { q: "Posso cancelar o plano mensal quando quiser?", a: "Sim. O plano mensal pode ser cancelado sem fidelidade, conforme as condições da assinatura." },
-  { q: "Como falar com o suporte?", a: "Se precisar de ajuda, você pode entrar em contato com nossa equipe pelo WhatsApp." },
-  { q: "É só uma lista de fornecedores?", a: "Não. A Central de Fornecedores é uma das áreas do EmpreendaJá. A plataforma também reúne recursos de precificação, organização, orientação com a Soph, guias e ferramentas para apoiar diferentes etapas do seu negócio." },
-  { q: "Consigo usar mesmo se estiver começando do zero?", a: "Sim. O EmpreendaJá foi pensado também para quem está começando. Os recursos são organizados para facilitar os próximos passos, e a Soph pode ajudar você a encontrar orientações dentro da plataforma." },
+  {
+    q: "Qual a diferença entre o plano mensal e o anual?",
+    a: "Os dois planos oferecem acesso completo à plataforma, incluindo fornecedores, Soph Gestão 2.0, Sistema de Precificação e Soph IA. A diferença está no valor e no período da assinatura.",
+  },
+  {
+    q: "Como recebo meu acesso?",
+    a: "Após a confirmação do pagamento, você recebe as orientações para acessar a plataforma.",
+  },
+  {
+    q: "Os fornecedores são confiáveis e atualizados?",
+    a: `Os ${supplierCatalog.suppliers} fornecedores do catálogo são verificados individualmente pela nossa equipe. Todos os meses adicionamos novos fornecedores. Recomendamos conferir as condições comerciais antes de comprar.`,
+  },
+  {
+    q: "Posso utilizar a plataforma mesmo começando do zero?",
+    a: "Sim! Além dos fornecedores, você encontra ferramentas e orientações sobre MEI, marca, identidade visual, precificação, gestão e vendas.",
+  },
+  {
+    q: "Como funciona a garantia de 7 dias?",
+    a: "Você pode conhecer a plataforma e solicitar o reembolso dentro de 7 dias após a compra, caso decida não continuar.",
+  },
+  {
+    q: "Posso cancelar minha assinatura?",
+    a: "Sim. Você pode cancelar a renovação da assinatura. O cancelamento da renovação não equivale a um pedido de reembolso.",
+  },
+  {
+    q: "Como entro em contato com o suporte?",
+    a: (
+      <>
+        Nossa equipe está disponível para ajudar pelo{" "}
+        <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+      </>
+    ),
+  },
 ];
 
 const FAQSection = () => (
-  <section className="relative py-16 md:py-24 overflow-hidden" style={{ background: '#0A192F' }}>
-    <div className="container relative z-10 mx-auto px-4">
-      <div
-        className="text-center mb-16"
-      >
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight gradient-text">
-          Perguntas Frequentes
-        </h2>
-      </div>
+  <section id="faq" className="sales-faq" aria-labelledby="sales-faq-title">
+    <header className="sales-faq__intro">
+      <p className="sales-reassurance__eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
+      <h2 className="sales-reassurance__title" id="sales-faq-title">Ficou alguma dúvida?</h2>
+      <p className="sales-reassurance__description">Confira as perguntas mais frequentes.</p>
+    </header>
 
-      <div
-        className="max-w-3xl mx-auto"
-      >
-        <Accordion type="single" collapsible className="sales-faq space-y-3">
-          {faqs.map((faq, i) => (
-            <AccordionItem
-              key={i}
-              value={`faq-${i}`}
-              className="card-premium px-6 border-none"
-            >
-              <AccordionTrigger className="text-white font-semibold text-left hover:no-underline hover:text-cyan-400 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 py-5">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-white pb-5 leading-relaxed">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-
-      </div>
-    </div>
+    <Accordion type="single" collapsible className="sales-faq__list">
+      {faqs.map(({ q, a }) => (
+        <AccordionItem key={q} value={q} className="sales-faq__item">
+          <AccordionTrigger className="sales-faq__question">
+            <span>{q}</span>
+          </AccordionTrigger>
+          <AccordionContent className="sales-faq__answer">{a}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   </section>
 );
 
