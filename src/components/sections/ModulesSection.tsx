@@ -179,6 +179,29 @@ const ModulesSection = () => {
     }
   };
 
+  const renderControls = (desktop: boolean) => (
+    <div className={`sales-tour__controls sales-tour__controls--${desktop ? "desktop" : "mobile"}`}>
+      <button type="button" className="sales-tour__arrow sales-tour__arrow--previous" onClick={() => paginate(-1)} aria-label="Slide anterior">
+        <ArrowLeft size={20} aria-hidden="true" />
+      </button>
+      <div className="sales-tour__progress" role="group" aria-label="Indicadores dos slides">
+        {slides.map((slide, index) => (
+          <button key={slide.label} type="button" onClick={() => setActiveIndex(index)} aria-label={`Ir para ${slide.label}`} aria-current={activeIndex === index ? "true" : undefined}>
+            <span aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      {desktop && (
+        <span className="sales-tour__count" aria-hidden="true">
+          <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>/{String(slides.length).padStart(2, "0")}
+        </span>
+      )}
+      <button type="button" className="sales-tour__arrow sales-tour__arrow--next" onClick={() => paginate(1)} aria-label="Próximo slide">
+        <ArrowRight size={20} aria-hidden="true" />
+      </button>
+    </div>
+  );
+
   return (
     <section id="ecossistema" className="sales-tour" aria-labelledby="sales-tour-title">
       <div className="sales-tour__container">
@@ -213,16 +236,6 @@ const ModulesSection = () => {
             onTouchCancel={() => { touchStart.current = null; }}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="sales-tour__copy-stack">
-              {slides.map((slide, index) => (
-                <article key={slide.label} className="sales-tour__copy" aria-hidden={index !== activeIndex} data-active={index === activeIndex}>
-                  <p className="sales-tour__identification">{slide.identification}</p>
-                  <h3>{slide.title}</h3>
-                  <p>{slide.description}</p>
-                </article>
-              ))}
-            </div>
-
             <div className="sales-tour__mockup">
               <img
                 key={activeSlide.image}
@@ -236,26 +249,26 @@ const ModulesSection = () => {
                 draggable={false}
               />
             </div>
-          </div>
 
-          <div className="sales-tour__controls">
-            <button type="button" className="sales-tour__arrow sales-tour__arrow--previous" onClick={() => paginate(-1)} aria-label="Slide anterior">
-              <ArrowLeft size={20} aria-hidden="true" />
-            </button>
-            <div className="sales-tour__progress" role="group" aria-label="Indicadores dos slides">
+            {renderControls(false)}
+
+            <div className="sales-tour__copy-stack">
               {slides.map((slide, index) => (
-                <button key={slide.label} type="button" onClick={() => setActiveIndex(index)} aria-label={`Ir para ${slide.label}`} aria-current={activeIndex === index ? "true" : undefined}>
-                  <span aria-hidden="true" />
-                </button>
+                <article key={slide.label} className="sales-tour__copy" aria-hidden={index !== activeIndex} data-active={index === activeIndex}>
+                  <div className="sales-tour__copy-meta">
+                    <p className="sales-tour__identification">{slide.identification}</p>
+                    <span className="sales-tour__count sales-tour__count--mobile" aria-hidden="true">
+                      <strong>{String(index + 1).padStart(2, "0")}</strong>/{String(slides.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3>{slide.title}</h3>
+                  <p>{slide.description}</p>
+                </article>
               ))}
             </div>
-            <span className="sales-tour__count" aria-hidden="true">
-              <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>/{String(slides.length).padStart(2, "0")}
-            </span>
-            <button type="button" className="sales-tour__arrow sales-tour__arrow--next" onClick={() => paginate(1)} aria-label="Próximo slide">
-              <ArrowRight size={20} aria-hidden="true" />
-            </button>
           </div>
+
+          {renderControls(true)}
 
           <p className="sr-only" aria-live="polite">Slide {activeIndex + 1} de {slides.length}: {activeSlide.label}</p>
         </div>

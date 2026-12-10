@@ -216,6 +216,11 @@
   color: var(--brand-raspberry);
 }
 
+.sales-tour__count--mobile,
+.sales-tour__controls--mobile {
+  display: none;
+}
+
 .sales-tour__conversion {
   margin-top: clamp(1.7rem, 4vw, 3rem);
 }
@@ -236,6 +241,42 @@
   }
 }
 
+@media (width < 900px) {
+  .sales-tour__stage {
+    gap: 0.45rem;
+  }
+
+  .sales-tour__mockup {
+    height: auto;
+    max-height: 33rem;
+    aspect-ratio: 2 / 3;
+  }
+
+  .sales-tour__controls--mobile {
+    display: flex;
+    margin-top: 0;
+  }
+
+  .sales-tour__copy-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .sales-tour__controls--desktop {
+    display: none;
+  }
+
+  .sales-tour__count--mobile {
+    display: block;
+  }
+
+  .sales-tour__copy {
+    max-width: none;
+  }
+}
+
 @media (min-width: 900px) {
   .sales-tour__stage {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -244,7 +285,12 @@
     padding-inline: clamp(3.6rem, 6vw, 5.3rem);
   }
 
+  .sales-tour__copy-stack {
+    grid-area: 1 / 1;
+  }
+
   .sales-tour__mockup {
+    grid-area: 1 / 2;
     height: clamp(27rem, 41vw, 35rem);
   }
 
