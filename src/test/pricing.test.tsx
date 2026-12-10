@@ -35,20 +35,34 @@ describe("Planos e assinaturas", () => {
   });
 });
 
-it("shows the regular offer and the same platform access in both plans", () => {
+it("shows the regular offer and lists all benefits in each plan", () => {
   render(<PricingSection />);
   const annual = within(screen.getByRole("article", { name: "Plano Anual" }));
   const monthly = within(screen.getByRole("article", { name: "Plano Mensal" }));
   expect(annual.getByText("R$ 97,00")).toBeInTheDocument();
   expect(monthly.getByText("R$ 47,00")).toBeInTheDocument();
-  expect(annual.getByText("Em até 12x no cartão")).toBeInTheDocument();
-  expect(annual.getByText("Aproximadamente 83% de economia à vista em comparação com 12 mensalidades.")).toBeInTheDocument();
-  expect(annual.getByText("Acesso completo à plataforma.")).toBeInTheDocument();
-  expect(monthly.getByText("Acesso completo à plataforma.")).toBeInTheDocument();
-  expect(annual.getByText("Renovação anual.")).toBeInTheDocument();
-  expect(monthly.getByText("Renovação mensal.")).toBeInTheDocument();
-  expect(screen.getByText("Por apenas R$ 50 a mais que uma mensalidade, tenha acesso durante um ano inteiro, pagando à vista.")).toBeInTheDocument();
-  const benefits = within(screen.getByRole("region", { name: "Benefícios dos dois planos" }));
-  expect(benefits.getAllByRole("listitem")).toHaveLength(10);
+  expect(annual.getByText("12x").parentElement).toHaveTextContent("Em até 12x no cartão");
+  expect(annual.getByText("83% DE ECONOMIA").parentElement).toHaveTextContent("83% DE ECONOMIA à vista, em comparação com 12 mensalidades.");
+  expect(annual.getByText("R$ 467").parentElement).toHaveTextContent("Economia de R$ 467");
+  expect(annual.getByText(/Renovação anual/)).toBeInTheDocument();
+  expect(monthly.getByText(/Renovação mensal/)).toBeInTheDocument();
+  const expectedBenefits = [
+    "417 fornecedores.",
+    "15 nichos de produtos.",
+    "Novos fornecedores todos os meses.",
+    "Contato direto com fornecedores.",
+    "Sistema de Precificação.",
+    "Soph Gestão 2.0.",
+    "Soph — Sua Sócia Digital.",
+    "Estruture seu Negócio.",
+    "Vendas e Presença Digital.",
+    "Suporte.",
+    "7 dias de garantia.",
+  ];
+  for (const plan of [annual, monthly]) {
+    const list = within(plan.getByRole("list", { name: "Benefícios do plano" }));
+    expect(list.getAllByRole("listitem").map(item => item.textContent)).toEqual(expectedBenefits);
+  }
+  expect(screen.queryByText("Benefícios dos dois planos")).not.toBeInTheDocument();
   expect(screen.queryByText(/black friday|black november|r\$ 67|bolsas/i)).not.toBeInTheDocument();
 });
