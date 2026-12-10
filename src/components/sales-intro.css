@@ -7,7 +7,9 @@
 }
 
 .sales-header,
-.sales-hero {
+.sales-hero,
+.sales-final,
+.sales-footer {
   --brand-navy: #081421;
   --brand-satin: #26384e;
   --brand-raspberry: #ed527f;

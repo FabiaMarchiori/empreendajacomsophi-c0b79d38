@@ -12,6 +12,7 @@ import FinalCTASection from "@/components/sections/FinalCTASection";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import "@/components/sales-intro.css";
+import "@/components/sales-closing.css";
 
 const Index = () => (
   <div className="min-h-screen bg-background">
@@ -27,8 +28,8 @@ const Index = () => (
       <GuaranteeSection />
       <FAQSection />
       <FinalCTASection />
-      <Footer />
     </main>
+    <Footer />
     <WhatsAppFloat />
   </div>
 );
