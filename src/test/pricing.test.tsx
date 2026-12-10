@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { BLACK_NOVEMBER } from "@/lib/black-november";
 import PricingSection from "@/components/sections/PricingSection";
-import BlackNovemberOffer from "@/components/sections/BlackNovemberOffer";
 import HeroSection from "@/components/sections/HeroSection";
 import FinalCTASection from "@/components/sections/FinalCTASection";
 
@@ -18,31 +16,18 @@ vi.mock("framer-motion", async () => {
 });
 afterEach(cleanup);
 
-describe("Black November commercial rules", () => {
-  it("sets the annual price to R$67", () => expect(BLACK_NOVEMBER.price).toBe(67));
-  it("preserves the original annual price of R$97", () => expect(BLACK_NOVEMBER.originalPrice).toBe(97));
-  it("saves R$30", () => expect(BLACK_NOVEMBER.originalPrice - BLACK_NOVEMBER.price).toBe(30));
-  it("advertises approximately 31% discount", () => {
-    expect(BLACK_NOVEMBER.discountPercent).toBe(31);
-    expect(Math.round(BLACK_NOVEMBER.savings / BLACK_NOVEMBER.originalPrice * 100)).toBe(31);
-  });
-  it("provides 12 months of access", () => expect(BLACK_NOVEMBER.accessMonths).toBe(12));
-  it("ends on 30 November 2026", () => expect(BLACK_NOVEMBER.validUntil).toBe("2026-11-30"));
+describe("Planos e assinaturas", () => {
   it("preserves the monthly checkout", () => {
     render(<PricingSection />);
     expect(screen.getByRole("link", { name: "QUERO O MENSAL" }).getAttribute("href")).toBe("https://pay.kiwify.com.br/gNROnVP");
   });
-  it("preserves the existing annual checkout", () => {
+  it("uses the new annual checkout", () => {
     render(<PricingSection />);
-    expect(screen.getByRole("link", { name: "QUERO O ANUAL" }).getAttribute("href")).toBe("https://pay.kiwify.com.br/cYf0nTs");
+    expect(screen.getByRole("link", { name: "QUERO O ANUAL" }).getAttribute("href")).toBe("https://pay.kiwify.com.br/Rpczk2Q");
   });
   it("takes the Hero CTA to the plans", () => {
     render(<HeroSection />);
     expect(screen.getByRole("link", { name: "QUERO TER ACESSO AOS FORNECEDORES" })).toHaveAttribute("href", "#planos");
-  });
-  it("uses the official checkout in the standalone campaign offer", () => {
-    render(<BlackNovemberOffer />);
-    expect(screen.getByRole("link", { name: "GARANTIR MINHA VAGA" }).getAttribute("href")).toBe("https://pay.kiwify.com.br/cYf0nTs");
   });
   it("takes the final CTA to the plans", () => {
     render(<FinalCTASection />);
@@ -57,8 +42,13 @@ it("shows the regular offer and the same platform access in both plans", () => {
   expect(annual.getByText("R$ 97,00")).toBeInTheDocument();
   expect(monthly.getByText("R$ 47,00")).toBeInTheDocument();
   expect(annual.getByText("Em até 12x no cartão")).toBeInTheDocument();
-  expect(annual.getByText("83% de economia em comparação com 12 mensalidades")).toBeInTheDocument();
-  expect(annual.getByText("Acesso completo à plataforma")).toBeInTheDocument();
-  expect(monthly.getByText("Acesso completo à plataforma")).toBeInTheDocument();
-  expect(screen.queryByText(/black friday|black november|r\$ 67|soph gestão|bolsas/i)).not.toBeInTheDocument();
+  expect(annual.getByText("Aproximadamente 83% de economia à vista em comparação com 12 mensalidades.")).toBeInTheDocument();
+  expect(annual.getByText("Acesso completo à plataforma.")).toBeInTheDocument();
+  expect(monthly.getByText("Acesso completo à plataforma.")).toBeInTheDocument();
+  expect(annual.getByText("Renovação anual.")).toBeInTheDocument();
+  expect(monthly.getByText("Renovação mensal.")).toBeInTheDocument();
+  expect(screen.getByText("Por apenas R$ 50 a mais que uma mensalidade, tenha acesso durante um ano inteiro, pagando à vista.")).toBeInTheDocument();
+  const benefits = within(screen.getByRole("region", { name: "Benefícios dos dois planos" }));
+  expect(benefits.getAllByRole("listitem")).toHaveLength(10);
+  expect(screen.queryByText(/black friday|black november|r\$ 67|bolsas/i)).not.toBeInTheDocument();
 });
