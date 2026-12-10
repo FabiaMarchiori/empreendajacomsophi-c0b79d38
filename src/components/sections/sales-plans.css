@@ -1,0 +1,252 @@
+.sales-plans {
+  --brand-navy: #081421;
+  --brand-satin: #26384e;
+  --brand-berry: #8c3057;
+  --brand-raspberry: #ed527f;
+  --brand-copper: #d4a57e;
+  --brand-champagne: #f2d9c4;
+  --brand-ivory: #faf7f3;
+  --brand-pearl: #f7e4ea;
+  --brand-gradient: linear-gradient(105deg, var(--brand-raspberry), var(--brand-copper) 56%, var(--brand-champagne));
+  padding-block: clamp(2.75rem, 6vw, 5.3rem);
+  color: var(--brand-ivory);
+  background: var(--brand-navy);
+  font-family: "DM Sans", sans-serif;
+}
+
+.sales-plans__container {
+  width: min(100%, 64rem);
+  padding-inline: clamp(0.95rem, 4vw, 2.6rem);
+  margin-inline: auto;
+}
+
+.sales-plans__intro {
+  max-width: 48rem;
+  margin: 0 auto clamp(1.5rem, 4.1vw, 2.6rem);
+  text-align: center;
+}
+
+.sales-plans__eyebrow,
+.sales-plans__badge {
+  font-size: clamp(0.7rem, 1.15vw, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.sales-plans__eyebrow {
+  color: var(--brand-champagne);
+}
+
+.sales-plans h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.8rem, 4.35vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+}
+
+.sales-plans h2 span {
+  display: block;
+  color: var(--brand-copper);
+}
+
+@supports (background-clip: text) {
+  .sales-plans h2 span {
+    width: fit-content;
+    margin-inline: auto;
+    color: transparent;
+    background: var(--brand-gradient);
+    background-clip: text;
+  }
+}
+
+.sales-plans__description {
+  margin-top: 0.8rem;
+  color: var(--brand-pearl);
+  font-size: clamp(0.94rem, 1.65vw, 1.1rem);
+  line-height: 1.5;
+}
+
+.sales-plans__assurance {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.sales-plans__assurance li {
+  display: flex;
+  align-items: center;
+  gap: 0.37rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgb(242 217 196 / 20%);
+  border-radius: 2rem;
+  color: var(--brand-champagne);
+  background: rgb(38 56 78 / 48%);
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.sales-plans__cards {
+  display: grid;
+  gap: clamp(0.9rem, 2.25vw, 1.45rem);
+  grid-template-areas: "annual" "monthly";
+}
+
+.sales-plans__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 3vw, 1.95rem);
+  border: 1px solid rgb(212 165 126 / 36%);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px rgb(242 217 196 / 12%), 0 9px 24px rgb(0 0 0 / 19%);
+}
+
+.sales-plans__card--monthly {
+  grid-area: monthly;
+  background: linear-gradient(145deg, var(--brand-satin), color-mix(in srgb, var(--brand-satin) 42%, var(--brand-navy)));
+}
+
+.sales-plans__card--annual {
+  grid-area: annual;
+  border-color: rgb(242 217 196 / 59%);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--brand-berry) 87%, var(--brand-raspberry)), color-mix(in srgb, var(--brand-berry) 65%, var(--brand-navy)));
+}
+
+.sales-plans__badge {
+  margin-bottom: 0.8rem;
+  padding: 0.32rem 0.58rem;
+  border-radius: 2rem;
+  color: var(--brand-navy);
+  background: var(--brand-champagne);
+}
+
+.sales-plans h3 {
+  font-size: clamp(1.15rem, 2.05vw, 1.5rem);
+  font-weight: 800;
+}
+
+.sales-plans__price {
+  margin-top: 0.25rem;
+  font-size: clamp(2.65rem, 5.4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+  font-variant-numeric: tabular-nums;
+}
+
+.sales-plans__card--annual .sales-plans__price {
+  color: var(--brand-champagne);
+}
+
+.sales-plans__period {
+  margin-top: 0.3rem;
+  color: var(--brand-pearl);
+  font-weight: 650;
+}
+
+.sales-plans__installments {
+  margin-top: 0.3rem;
+  color: var(--brand-champagne);
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+
+.sales-plans__features {
+  display: grid;
+  gap: 0.47rem;
+  margin: 1rem 0 1.1rem;
+  color: var(--brand-ivory);
+  font-size: 0.94rem;
+  line-height: 1.38;
+}
+
+.sales-plans__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sales-plans__features svg {
+  flex-shrink: 0;
+  margin-top: 0.14rem;
+  color: var(--brand-champagne);
+}
+
+.sales-plans__highlight {
+  width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0.65rem 0.72rem;
+  border-inline-start: 2px solid var(--brand-copper);
+  border-radius: 0.45rem;
+  color: var(--brand-champagne);
+  background: rgb(8 20 33 / 24%);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.43;
+}
+
+.sales-plans .sales-plans__button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.65rem 0.8rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sales-plans__button--secondary {
+  border: 1px solid rgb(242 217 196 / 47%);
+  color: var(--brand-ivory);
+  background: rgb(8 20 33 / 35%);
+}
+
+.sales-plans__button--secondary:hover {
+  border-color: var(--brand-champagne);
+  color: var(--brand-champagne);
+}
+
+.sales-plans__support {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.75rem auto 0;
+  color: var(--brand-champagne);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.sales-plans__support:hover {
+  color: var(--brand-ivory);
+}
+
+.sales-plans a:focus-visible {
+  outline: 2px solid var(--brand-champagne);
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .sales-plans__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "monthly annual";
+    reading-flow: grid-rows;
+  }
+}
+
+@media (forced-colors: active) {
+  .sales-plans h2 span {
+    color: Highlight;
+    background: none;
+  }
+}

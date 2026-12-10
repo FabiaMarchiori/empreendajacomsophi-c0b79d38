@@ -8,9 +8,9 @@ import {
 const WHATSAPP_LINK = "https://wa.me/5511983348749?text=Pagina%20de%20vendas";
 
 const faqs = [
-  { q: "O que está incluso no plano mensal?", a: "O plano mensal dá acesso à Central de Fornecedores com mais de 320 opções, categorias organizadas, Precificação, Soph — sua sócia digital, além de guias e ferramentas para ajudar na organização e nas decisões do seu negócio." },
-  { q: "O que está incluso no plano anual?", a: "O plano anual inclui todos os recursos do plano mensal e também o Soph Gestão, além de oferecer melhor custo para quem deseja permanecer na plataforma por mais tempo." },
-  { q: "O Soph Gestão está incluso em qual plano?", a: "O Soph Gestão está incluído no Plano Anual. No Plano Mensal, esse recurso não faz parte da assinatura." },
+  { q: "O que está incluso no plano mensal?", a: "O plano mensal oferece acesso completo à plataforma, com os mesmos benefícios do plano anual." },
+  { q: "O que está incluso no plano anual?", a: "O plano anual oferece o mesmo acesso completo à plataforma durante um ano." },
+  { q: "O Soph Gestão está incluso em qual plano?", a: "O Soph Gestão está incluído nos dois planos. O mensal e o anual oferecem acesso aos mesmos recursos da plataforma." },
   { q: "O acesso é imediato?", a: "Sim. Após a confirmação do pagamento, você recebe acesso aos recursos incluídos no plano contratado." },
   { q: "Vou ter acesso aos fornecedores da plataforma?", a: "Sim. Os dois planos incluem acesso à Central de Fornecedores, com mais de 320 opções organizadas por diferentes categorias para facilitar sua pesquisa e comparação." },
   { q: "Os fornecedores são atualizados?", a: "Sim. Novos fornecedores são adicionados periodicamente, e os fornecedores já cadastrados também passam por revisões para manter as informações da Central atualizadas." },
