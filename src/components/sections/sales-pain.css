@@ -19,13 +19,6 @@
   padding-inline: clamp(0.875rem, 4vw, 2.5rem);
 }
 
-.sales-pain__mockup {
-  display: block;
-  width: clamp(10.5rem, 47vw, 14rem);
-  height: auto;
-  margin: 0 auto clamp(1rem, 4.5vw, 1.65rem);
-}
-
 .sales-pain__intro,
 .sales-pain__closing {
   margin-inline: auto;
@@ -40,7 +33,7 @@
 }
 
 .sales-pain h2 {
-  max-width: 31ch;
+  max-width: 24ch;
   margin: 0.55rem auto 0;
   font-size: clamp(1.8rem, 4.1vw, 3.2rem);
   font-weight: 800;
@@ -62,7 +55,7 @@
 }
 
 .sales-pain__intro > p:last-child {
-  max-width: 72ch;
+  max-width: 57ch;
   margin: 0.75rem auto 0;
   color: var(--pain-pearl);
   font-size: clamp(0.94rem, 1.65vw, 1.08rem);
@@ -81,16 +74,26 @@
   align-items: center;
   gap: clamp(0.7rem, 1.5vw, 1rem);
   padding: clamp(0.85rem, 2vw, 1.4rem);
-  border: 1px solid rgb(212 165 126 / 34%);
+  border: 1px solid color-mix(in srgb, var(--pain-copper) 40%, transparent);
   border-radius: 0.9rem;
-  background: linear-gradient(145deg, var(--pain-satin), #1a2b41);
-  box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--pain-satin) 91%, var(--pain-champagne)),
+    var(--pain-satin) 48%,
+    color-mix(in srgb, var(--pain-satin) 76%, var(--pain-navy))
+  );
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--pain-champagne) 14%, transparent),
+    0 7px 18px rgb(0 0 0 / 16%);
 }
 
 .sales-pain__card[data-surface="berry"] {
-  background:
-    linear-gradient(120deg, rgb(237 82 127 / 9%), transparent 60%),
-    linear-gradient(145deg, color-mix(in srgb, var(--pain-berry) 78%, var(--pain-navy)), #40263e);
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--pain-berry) 86%, var(--pain-raspberry)),
+    var(--pain-berry) 44%,
+    color-mix(in srgb, var(--pain-berry) 71%, var(--pain-navy))
+  );
 }
 
 .sales-pain__card[data-surface="champagne"] {
@@ -99,18 +102,9 @@
 }
 
 .sales-pain__icon {
-  display: grid;
-  width: clamp(2.8rem, 5.2vw, 3.65rem);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid rgb(212 165 126 / 37%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 42%, #2c2439, var(--pain-navy) 78%);
-}
-
-.sales-pain__icon img {
-  width: 76%;
-  height: 76%;
+  display: block;
+  width: clamp(2.5rem, 4.65vw, 3.25rem);
+  height: auto;
   object-fit: contain;
 }
 
@@ -142,10 +136,6 @@
 }
 
 @media (min-width: 768px) {
-  .sales-pain__mockup {
-    display: none;
-  }
-
   .sales-pain__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
