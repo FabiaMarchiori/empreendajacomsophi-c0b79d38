@@ -1,0 +1,189 @@
+:is(.sales-guarantee, .sales-faq) {
+  --reassurance-navy: #081421;
+  --reassurance-satin: #26384e;
+  --reassurance-champagne: #f2d9c4;
+  --reassurance-copper: #d4a57e;
+  --reassurance-ivory: #faf7f3;
+  --reassurance-pearl: #f7e4ea;
+  padding-inline: clamp(1rem, 4vw, 2.6rem);
+  color: var(--reassurance-ivory);
+  background: var(--reassurance-navy);
+  font-family: "DM Sans", sans-serif;
+}
+
+.sales-reassurance__eyebrow {
+  color: var(--reassurance-champagne);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.sales-reassurance__title {
+  margin-top: 0.55rem;
+  font-size: clamp(1.9rem, 4.4vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.sales-reassurance__description {
+  margin-top: 0.8rem;
+  color: var(--reassurance-pearl);
+  font-size: clamp(0.95rem, 1.5vw, 1.075rem);
+  line-height: 1.55;
+}
+
+.sales-guarantee {
+  padding-block: clamp(2rem, 4.5vw, 3.75rem);
+}
+
+.sales-guarantee__card {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(0.95rem, 2.6vw, 2.5rem);
+  max-width: 58.8rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid rgb(242 217 196 / 52%);
+  border-radius: 1rem;
+  background: linear-gradient(130deg, var(--reassurance-satin), #172638);
+  text-align: center;
+}
+
+.sales-guarantee .sales-reassurance__title span {
+  display: block;
+  color: var(--reassurance-champagne);
+}
+
+.sales-guarantee__badge {
+  --shield-outline: polygon(
+    50% 0%, 59% 5%, 70% 10%, 82% 13%, 96% 15%, 96% 45%,
+    94% 56%, 90% 66%, 83% 76%, 74% 85%, 63% 93%, 50% 100%,
+    37% 93%, 26% 85%, 17% 76%, 10% 66%, 6% 56%, 4% 45%,
+    4% 15%, 18% 13%, 30% 10%, 41% 5%
+  );
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: clamp(7rem, 15vw, 10.5rem);
+  aspect-ratio: 0.94;
+  align-content: center;
+  justify-items: center;
+  padding-bottom: 0.5rem;
+  clip-path: var(--shield-outline);
+  color: #342217;
+  background: linear-gradient(142deg, var(--reassurance-champagne) 13%, #a97451 48%, var(--reassurance-champagne) 68%, #aa7754);
+}
+
+.sales-guarantee__badge::before,
+.sales-guarantee__badge::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--shield-outline);
+  content: "";
+}
+
+.sales-guarantee__badge::before {
+  inset: 3px 4px 5px;
+  background: linear-gradient(155deg, #a77450, var(--reassurance-champagne) 58%, #916141);
+}
+
+.sales-guarantee__badge::after {
+  inset: 5px 6px 8px;
+  background: linear-gradient(156deg, #f5e4d5 18%, var(--reassurance-champagne) 40%, var(--reassurance-copper) 65%, #b7815b);
+}
+
+.sales-guarantee__badge span:first-child {
+  font-size: clamp(3.2rem, 7.2vw, 5rem);
+  font-weight: 900;
+  line-height: 0.93;
+}
+
+.sales-guarantee__badge span:last-child {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+}
+
+.sales-faq {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2.75rem, 6vw, 5rem);
+}
+
+.sales-faq__intro {
+  margin-bottom: clamp(1.25rem, 3vw, 2.1rem);
+  text-align: center;
+}
+
+.sales-faq__list {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 49rem;
+  margin-inline: auto;
+}
+
+.sales-faq .sales-faq__item {
+  border: 1px solid rgb(242 217 196 / 35%);
+  border-radius: 0.7rem;
+  background: linear-gradient(110deg, var(--reassurance-satin), #1d2e43);
+}
+
+.sales-faq .sales-faq__item[data-state="open"] {
+  border-color: rgb(242 217 196 / 65%);
+}
+
+.sales-faq .sales-faq__question {
+  min-height: 3.25rem;
+  gap: 0.85rem;
+  padding: 0.85rem clamp(0.85rem, 2.6vw, 1.25rem);
+  border-radius: 0.65rem;
+  color: var(--reassurance-ivory);
+  font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.sales-faq .sales-faq__question:hover {
+  color: var(--reassurance-champagne);
+  text-decoration: none;
+}
+
+.sales-faq__question > svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--reassurance-champagne);
+}
+
+.sales-faq__answer {
+  padding: 0 clamp(0.85rem, 2.6vw, 1.25rem) 0.95rem;
+  color: var(--reassurance-pearl);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.sales-faq__answer a {
+  color: var(--reassurance-champagne);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sales-faq :is(button, a):focus-visible {
+  outline: 2px solid var(--reassurance-champagne);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .sales-guarantee__card {
+    grid-template-columns: minmax(0, 11.5rem) 1fr;
+    text-align: left;
+  }
+
+  .sales-guarantee .sales-reassurance__title {
+    font-size: clamp(1.9rem, 3.75vw, 2.8rem);
+    text-wrap: wrap;
+  }
+}
